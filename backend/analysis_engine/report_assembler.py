@@ -66,6 +66,8 @@ def assemble_report(
         "emotion_analysis": _normalize_analysis(analysis_results.get("emotion", {}), "emotion"),
         "decision_analysis": _normalize_analysis(analysis_results.get("decision", {}), "decision"),
         "prediction_analysis": _normalize_analysis(analysis_results.get("prediction", {}), "prediction"),
+        "deception_analysis": _normalize_analysis(analysis_results.get("deception", {}), "deception"),
+        "jargon_analysis": _normalize_analysis(analysis_results.get("jargon", {}), "jargon"),
         "annotated_transcript": [e.model_dump() for e in annotated],
         "participant_profiles": [p.model_dump() for p in profiles],
     }
@@ -84,6 +86,8 @@ def _normalize_analysis(data: Dict[str, Any], analyst_id: str) -> Dict[str, Any]
         "emotion": {"speaker_emotions": {}, "emotional_turning_points": [], "key_insight": ""},
         "decision": {"decisions": [], "undecided_topics": [], "key_insight": ""},
         "prediction": {"predictions": [], "key_insight": ""},
+        "deception": {"evasions": [], "overall_transparency_score": 0, "key_insight": ""},
+        "jargon": {"translations": [], "bs_index": 0, "key_insight": ""},
     }
     result = {**defaults.get(analyst_id, {}), **data}
     return result
@@ -117,6 +121,8 @@ def _build_top_insights(results: Dict[str, Any]) -> List[TopInsight]:
         "alliance": "Alliance Mapper",
         "emotion": "Emotional Radar",
         "decision": "Decision Tracker",
+        "deception": "Deception Analyst",
+        "jargon": "Jargon Decoder",
         "prediction": "Fortune Teller",
     }
     insights = []

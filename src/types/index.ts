@@ -167,6 +167,34 @@ export interface PredictionAnalysis {
   keyInsight: string;
 }
 
+// DECEPTION ANALYSIS
+export interface EvasionTactic {
+  speaker: string;
+  tactic: string;
+  evidence: AnnotatedQuote[];
+  hiddenTruth: string;
+}
+
+export interface DeceptionAnalysis {
+  evasions: EvasionTactic[];
+  overallTransparencyScore: number;
+  keyInsight: string;
+}
+
+// JARGON ANALYSIS
+export interface JargonTranslation {
+  speaker: string;
+  phraseUsed: string;
+  literalTranslation: string;
+  intent: string;
+}
+
+export interface JargonAnalysis {
+  translations: JargonTranslation[];
+  bsIndex: number;
+  keyInsight: string;
+}
+
 // ===== ANNOTATION TYPES =====
 export type AnnotationType = 'power_move' | 'tension' | 'hidden_agenda' | 'alliance_signal' | 'emotion_shift' | 'decision' | 'avoidance';
 
@@ -210,6 +238,8 @@ export interface MeetingIntelligenceReport {
   emotionAnalysis: EmotionAnalysis;
   decisionAnalysis: DecisionAnalysis;
   predictionAnalysis: PredictionAnalysis;
+  deceptionAnalysis: DeceptionAnalysis;
+  jargonAnalysis: JargonAnalysis;
   annotatedTranscript: AnnotatedTranscriptEntry[];
   participantProfiles: ParticipantProfile[];
 }

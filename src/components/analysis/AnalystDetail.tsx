@@ -5,6 +5,8 @@ import { AllianceNetwork } from '../visualizations/AllianceNetwork';
 import { EmotionTimeline } from '../visualizations/EmotionTimeline';
 import { DecisionList } from '../visualizations/DecisionList';
 import { PredictionCards } from '../visualizations/PredictionCards';
+import { DeceptionTracker } from '../visualizations/DeceptionTracker';
+import { JargonTranslator } from '../visualizations/JargonTranslator';
 
 interface Props {
   analystId: string;
@@ -169,6 +171,28 @@ export function AnalystDetail({ analystId, report }: Props) {
     case 'prediction':
       return (
         <PredictionCards prediction={report.predictionAnalysis} />
+      );
+
+    case 'deception':
+      return (
+        <div className="space-y-6">
+          <DeceptionTracker deception={report.deceptionAnalysis} />
+          <div className="bg-[#141824] border border-[#1e2836] rounded-xl p-5">
+            <div className="classified-header text-[#7a8499] mb-2">Key Insight</div>
+            <p className="text-sm text-[#c8d0dc]">{report.deceptionAnalysis.keyInsight}</p>
+          </div>
+        </div>
+      );
+
+    case 'jargon':
+      return (
+        <div className="space-y-6">
+          <JargonTranslator jargon={report.jargonAnalysis} />
+          <div className="bg-[#141824] border border-[#1e2836] rounded-xl p-5">
+            <div className="classified-header text-[#7a8499] mb-2">Key Insight</div>
+            <p className="text-sm text-[#c8d0dc]">{report.jargonAnalysis.keyInsight}</p>
+          </div>
+        </div>
       );
 
     default:

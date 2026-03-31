@@ -660,6 +660,101 @@ export const DEMO_REPORT: MeetingIntelligenceReport = {
     keyInsight: 'The 74% probability of Alex Rivera leaving and the 68% probability of a production incident are not independent events — they are causally linked. If Alex leaves before the technical debt is addressed, the probability of an incident increases to approximately 85%. This meeting may have set in motion a cascade that results in exactly the outcome it was designed to prevent: a high-profile failure on the Acme account.',
   },
 
+  deceptionAnalysis: {
+    evasions: [
+      {
+        speaker: 'Sarah Kim',
+        tactic: 'Non-answer',
+        evidence: [
+          { quote: "I don't want to put specific names on it right now", explanation: 'When Alex asked for the source of customer feedback driving the scope cut, Sarah refused to name anyone. This is a classic non-answer to avoid scrutiny of potentially fabricated evidence.', speaker: 'Sarah Kim', turnNumber: 19 },
+        ],
+        hiddenTruth: 'The customer feedback may be exaggerated or cherry-picked to justify a decision already made for internal deadline reasons.',
+      },
+      {
+        speaker: 'David Chen',
+        tactic: 'Deflection',
+        evidence: [
+          { quote: "maybe it belongs in a separate track", explanation: 'When Alex raised a legitimate technical risk, David redirected it to a vague future process rather than addressing the substance. This deflects accountability.', speaker: 'David Chen', turnNumber: 28 },
+          { quote: "Send me a write-up and I\'ll take a look", explanation: 'Requests a write-up with no commitment to act on it — a delegation-as-dismissal tactic to avoid engaging with Maya\'s alternative.', speaker: 'David Chen', turnNumber: 45 },
+        ],
+        hiddenTruth: 'David is avoiding engaging with technical risks because acknowledging them would undermine the pre-made decision.',
+      },
+      {
+        speaker: 'Sarah Kim',
+        tactic: 'Minimization',
+        evidence: [
+          { quote: "What if we create a separate Q2.5 track", explanation: 'Sarah frames the deferred work as a minor scheduling adjustment rather than what it is: an indefinite deferral of critical technical debt with no owner or resources.', speaker: 'Sarah Kim', turnNumber: 22 },
+        ],
+        hiddenTruth: 'The Q2.5 track is a rhetorical device designed to neutralize Alex\'s objection. It was never intended to be executed.',
+      },
+      {
+        speaker: 'David Chen',
+        tactic: 'Gaslighting',
+        evidence: [
+          { quote: "Good discussion, everyone. I think we\'re all on the same page", explanation: 'David characterizes a meeting with significant dissent, two interruptions, and open challenges to process legitimacy as a "good discussion" where everyone agrees. This narrative rewriting erases Alex\'s objections from the official record.', speaker: 'David Chen', turnNumber: 42 },
+        ],
+        hiddenTruth: 'David is constructing a false consensus narrative to protect the decision from future challenges.',
+      },
+    ],
+    overallTransparencyScore: 31,
+    keyInsight: 'This meeting has a critically low transparency score of 31/100. The two primary power holders (David and Sarah) employed systematic evasion — non-answers to direct questions, deflection of technical risks into vague future processes, minimization of deferred work, and post-hoc consensus framing that erased documented dissent.',
+  },
+
+  jargonAnalysis: {
+    translations: [
+      {
+        speaker: 'David Chen',
+        phraseUsed: "let's try to keep this focused",
+        literalTranslation: "I will control which topics are discussed and which are suppressed.",
+        intent: 'Establishing conversational authority under the guise of efficiency',
+      },
+      {
+        speaker: 'Sarah Kim',
+        phraseUsed: "I think we need to have a real conversation about scope",
+        literalTranslation: "I'm about to tell you what we've already decided, but I want it to feel collaborative.",
+        intent: 'Softening a predetermined announcement to reduce resistance',
+      },
+      {
+        speaker: 'Sarah Kim',
+        phraseUsed: "customer needs evolve",
+        literalTranslation: "I need a justification that sounds customer-centric because the real reason (my Q2 performance review deadline) is not shareable.",
+        intent: 'Using unchallengeable values (customer focus) as a rhetorical shield',
+      },
+      {
+        speaker: 'David Chen',
+        phraseUsed: "let's not get too in the weeds",
+        literalTranslation: "The details undermine my position, so I need to stop this line of discussion.",
+        intent: 'Suppressing inconvenient technical detail through framing it as unproductive',
+      },
+      {
+        speaker: 'Sarah Kim',
+        phraseUsed: "What if we create a separate Q2.5 track",
+        literalTranslation: "I will offer you a symbolic concession that costs me nothing and will never be executed.",
+        intent: 'Creating a face-saving exit ramp for the dissenter without actually committing resources',
+      },
+      {
+        speaker: 'David Chen',
+        phraseUsed: "Send me a write-up and I'll take a look",
+        literalTranslation: "I have no intention of acting on this, but asking for a document creates the illusion of openness.",
+        intent: 'Delegation-as-dismissal — burying an idea in process',
+      },
+      {
+        speaker: 'David Chen',
+        phraseUsed: "Good discussion, everyone",
+        literalTranslation: "This meeting went exactly as I planned and I am now closing it before anyone can reopen the debate.",
+        intent: 'Reframing a contentious meeting as collaborative to control the narrative',
+      },
+      {
+        speaker: 'Sarah Kim',
+        phraseUsed: "I'll send out a Friday check-in calendar invite",
+        literalTranslation: "I am installing a weekly surveillance mechanism so I can manage the narrative and identify dissent early.",
+        intent: 'Posturing as organized follow-through while actually establishing information control',
+      },
+    ],
+    bsIndex: 72,
+    keyInsight: 'This meeting scored a BS Index of 72/100 — meaning nearly three-quarters of the key statements from the power holders used corporate framing to obscure their real intent. The most dangerous jargon was not buzzwords but structural phrases ("let\'s keep this focused", "separate track", "send me a write-up") that function as conversational control mechanisms.',
+  },
+
   annotatedTranscript: annotated,
 
   participantProfiles: [

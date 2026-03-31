@@ -14,10 +14,12 @@ from .analysts.alliance_analyst import AllianceAnalyst
 from .analysts.emotion_analyst import EmotionAnalyst
 from .analysts.decision_analyst import DecisionAnalyst
 from .analysts.prediction_analyst import PredictionAnalyst
+from .analysts.deception_analyst import DeceptionAnalyst
+from .analysts.jargon_analyst import JargonAnalyst
 
 logger = logging.getLogger("thirdeye.orchestrator")
 
-ANALYST_ORDER = ["power", "tension", "agenda", "alliance", "emotion", "decision"]
+ANALYST_ORDER = ["power", "tension", "agenda", "alliance", "emotion", "decision", "deception", "jargon"]
 
 
 async def analyze_meeting(
@@ -47,6 +49,8 @@ async def analyze_meeting(
         "alliance": AllianceAnalyst(llm),
         "emotion": EmotionAnalyst(llm),
         "decision": DecisionAnalyst(llm),
+        "deception": DeceptionAnalyst(llm),
+        "jargon": JargonAnalyst(llm),
     }
     prediction = PredictionAnalyst(llm)
 
@@ -108,6 +112,10 @@ def _fallback_result(analyst_id: str, error: str) -> Dict[str, Any]:
         return {**base, "speaker_emotions": {}, "emotional_turning_points": []}
     elif analyst_id == "decision":
         return {**base, "decisions": [], "undecided_topics": []}
+    elif analyst_id == "deception":
+        return {**base, "evasions": [], "overall_transparency_score": 0}
+    elif analyst_id == "jargon":
+        return {**base, "translations": [], "bs_index": 0}
     elif analyst_id == "prediction":
         return {**base, "predictions": []}
     return base

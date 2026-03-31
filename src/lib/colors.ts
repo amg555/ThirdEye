@@ -6,6 +6,8 @@ export const ANALYST_COLORS = {
   emotion: '#ff66aa',
   decision: '#44cc88',
   prediction: '#cc8800',
+  deception: '#ff4444',
+  jargon: '#88ccff',
 };
 
 export const ANALYST_CONFIG = [
@@ -58,6 +60,20 @@ export const ANALYST_CONFIG = [
     color: '#cc8800',
     description: 'Predicts what will happen next based on all observed dynamics',
   },
+  {
+    id: 'deception',
+    name: 'Deception Analyst',
+    icon: '🕵️',
+    color: '#ff4444',
+    description: 'Detects deflections, gaslighting, non-answers, and evasive behaviors',
+  },
+  {
+    id: 'jargon',
+    name: 'Jargon Decoder',
+    icon: '🔤',
+    color: '#88ccff',
+    description: 'Translates corporate speak, buzzwords, and subtle subtext into plain English',
+  },
 ];
 
 export const ANNOTATION_COLORS: Record<string, string> = {
@@ -68,6 +84,8 @@ export const ANNOTATION_COLORS: Record<string, string> = {
   emotion_shift: '#ff66aa',
   decision: '#44cc88',
   avoidance: '#cc8800',
+  evasion: '#ff4444',
+  jargon: '#88ccff',
 };
 
 export const ANNOTATION_LABELS: Record<string, string> = {
@@ -78,6 +96,8 @@ export const ANNOTATION_LABELS: Record<string, string> = {
   emotion_shift: 'Emotion Shift',
   decision: 'Decision Point',
   avoidance: 'Avoidance',
+  evasion: 'Evasive Tactic',
+  jargon: 'Corporate Jargon',
 };
 
 export const SPEAKER_COLORS = [

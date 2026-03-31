@@ -13,6 +13,8 @@ import { TensionMap } from '../components/visualizations/TensionMap';
 import { EmotionTimeline } from '../components/visualizations/EmotionTimeline';
 import { DecisionList } from '../components/visualizations/DecisionList';
 import { PredictionCards } from '../components/visualizations/PredictionCards';
+import { DeceptionTracker } from '../components/visualizations/DeceptionTracker';
+import { JargonTranslator } from '../components/visualizations/JargonTranslator';
 import { AnalystDetail } from '../components/analysis/AnalystDetail';
 import { ANALYST_CONFIG, SPEAKER_COLORS } from '../lib/colors';
 import { getInitials } from '../lib/utils';
@@ -31,6 +33,7 @@ const TABS = [
   { id: 'power', label: 'Power', icon: '👑' },
   { id: 'tensions', label: 'Tensions', icon: '⚡' },
   { id: 'decisions', label: 'Decisions', icon: '⚖️' },
+  { id: 'subtext', label: 'Subtext', icon: '🕵️' },
   { id: 'participants', label: 'People', icon: '👥' },
 ];
 
@@ -243,6 +246,20 @@ export function Analysis() {
                 </div>
                 <DecisionList decision={report.decisionAnalysis} />
                 <PredictionCards prediction={report.predictionAnalysis} />
+              </>
+            ) : (
+              <EmptyState isAnalyzing={isAnalyzing} />
+            )}
+          </div>
+        )}
+
+        {/* SUBTEXT & JARGON TAB */}
+        {activeTab === 'subtext' && (
+          <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
+            {report ? (
+              <>
+                <DeceptionTracker deception={report.deceptionAnalysis} />
+                <JargonTranslator jargon={report.jargonAnalysis} />
               </>
             ) : (
               <EmptyState isAnalyzing={isAnalyzing} />

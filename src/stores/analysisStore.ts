@@ -62,6 +62,8 @@ const defaultAnnotationFilters: Record<string, boolean> = {
   emotion_shift: true,
   decision: true,
   avoidance: true,
+  evasion: true,
+  jargon: true,
 };
 
 const defaultAnalysts: AnalystInfo[] = ANALYST_CONFIG.map((a) => ({
@@ -160,7 +162,7 @@ export const useAnalysisStore = create<AnalysisState>()(
             currentView: 'analysis',
             activeTab: 'overview',
             analysts: defaultAnalysts.map((a) => ({ ...a, status: 'complete' })),
-            analysisProgress: 7,
+            analysisProgress: 9,
             isAnalyzing: false,
           });
         }
@@ -200,9 +202,9 @@ export async function runDemoAnalysis(
   store: AnalysisState & { updateAnalystStatus: (id: string, status: AnalystStatus) => void; setReport: (r: MeetingIntelligenceReport) => void; setIsAnalyzing: (v: boolean) => void; saveMeeting: (r: MeetingIntelligenceReport) => void }
 ): Promise<void> {
   const { DEMO_REPORT } = await import('../data/demoReport');
-  const analystOrder = ['power', 'tension', 'agenda', 'alliance', 'emotion', 'decision', 'prediction'];
+  const analystOrder = ['power', 'tension', 'agenda', 'alliance', 'emotion', 'decision', 'deception', 'jargon', 'prediction'];
 
-  const delays = [1800, 2200, 2600, 1900, 2400, 2000, 3000];
+  const delays = [1800, 2200, 2600, 1900, 2400, 2000, 1500, 1700, 3000];
 
   for (let i = 0; i < analystOrder.length; i++) {
     const id = analystOrder[i];

@@ -189,6 +189,34 @@ class PredictionAnalysis(BaseModel):
     key_insight: str
 
 
+# Deception
+class EvasionTactic(BaseModel):
+    speaker: str
+    tactic: str  # e.g., "Deflection", "Gaslighting", "Non-answer", "Minimization"
+    evidence: List[AnnotatedQuote]
+    hidden_truth: str  # What they are likely trying to avoid or hide
+
+
+class DeceptionAnalysis(BaseModel):
+    evasions: List[EvasionTactic]
+    overall_transparency_score: int = Field(ge=0, le=100)
+    key_insight: str
+
+
+# Corporate Jargon / Subtext
+class JargonTranslation(BaseModel):
+    speaker: str
+    phrase_used: str
+    literal_translation: str  # e.g., "Let's align offline" -> "I don't want to argue in front of everyone"
+    intent: str
+
+
+class JargonAnalysis(BaseModel):
+    translations: List[JargonTranslation]
+    bs_index: int = Field(ge=0, le=100)  # How much corporate fluff was used
+    key_insight: str
+
+
 # ── Annotations ─────────────────────────────────────────────────────────────
 
 class Annotation(BaseModel):
@@ -238,6 +266,8 @@ class MeetingIntelligenceReport(BaseModel):
     emotion_analysis: EmotionAnalysis
     decision_analysis: DecisionAnalysis
     prediction_analysis: PredictionAnalysis
+    deception_analysis: DeceptionAnalysis
+    jargon_analysis: JargonAnalysis
     annotated_transcript: List[AnnotatedTranscriptEntry]
     participant_profiles: List[ParticipantProfile]
 

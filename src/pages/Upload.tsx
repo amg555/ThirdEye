@@ -27,6 +27,8 @@ const ANALYSTS = [
   { icon: '🤝', label: 'Alliance Mapper', color: '#4488ff' },
   { icon: '💭', label: 'Emotional Radar', color: '#ff66aa' },
   { icon: '⚖️', label: 'Decision Tracker', color: '#44cc88' },
+  { icon: '🕵️', label: 'Deception Analyst', color: '#ff4444' },
+  { icon: '🔤', label: 'Jargon Decoder', color: '#88ccff' },
   { icon: '🔮', label: 'Fortune Teller', color: '#cc8800' },
 ];
 
@@ -37,6 +39,8 @@ const REVEALS = [
   { icon: '🤝', text: 'Coalitions, factions, and who is isolated' },
   { icon: '💭', text: 'Emotional arcs and turning points for each person' },
   { icon: '⚖️', text: 'Real decisions vs. theater, with follow-through probabilities' },
+  { icon: '🕵️', text: 'Deflections, non-answers, and evasive behaviors' },
+  { icon: '🔤', text: 'Corporate jargon translated back to literal intent' },
   { icon: '🔮', text: 'Predictions: who will leave, what will fail, what comes next' },
   { icon: '📋', text: 'Annotated transcript with color-coded hidden dynamics' },
 ];
@@ -100,7 +104,7 @@ export function Upload() {
             </div>
           </div>
           <p className="text-[#7a8499] text-sm lg:text-base leading-relaxed">
-            Paste or upload a meeting transcript. 7 specialized AI analysts will reveal what
+            Paste or upload a meeting transcript. 9 specialized AI analysts will reveal what
             <em className="text-[#c8d0dc]"> really</em> happened beneath the surface.
           </p>
         </div>

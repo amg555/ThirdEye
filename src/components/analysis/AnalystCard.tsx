@@ -17,6 +17,8 @@ function getKeyInsight(analystId: string, report: MeetingIntelligenceReport): st
     case 'emotion': return report.emotionAnalysis.keyInsight;
     case 'decision': return report.decisionAnalysis.keyInsight;
     case 'prediction': return report.predictionAnalysis.keyInsight;
+    case 'deception': return report.deceptionAnalysis.keyInsight;
+    case 'jargon': return report.jargonAnalysis.keyInsight;
     default: return '';
   }
 }
@@ -57,6 +59,16 @@ function getStats(analystId: string, report: MeetingIntelligenceReport): { label
       return [
         { label: 'Predictions', value: `${report.predictionAnalysis.predictions.length} made` },
         { label: 'Critical', value: `${report.predictionAnalysis.predictions.filter(p => p.warningLevel === 'critical').length} alerts` },
+      ];
+    case 'deception':
+      return [
+        { label: 'Transparency', value: `${report.deceptionAnalysis.overallTransparencyScore}/100` },
+        { label: 'Evasions', value: `${report.deceptionAnalysis.evasions.length} detected` },
+      ];
+    case 'jargon':
+      return [
+        { label: 'BS Index', value: `${report.jargonAnalysis.bsIndex}/100` },
+        { label: 'Translations', value: `${report.jargonAnalysis.translations.length} decoded` },
       ];
     default: return [];
   }
