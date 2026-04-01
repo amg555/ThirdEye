@@ -10,6 +10,7 @@
   ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat&logo=fastapi)
   ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.4-38B2AC?style=flat&logo=tailwind-css)
   ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat&logo=typescript)
+  ![License](https://img.shields.io/badge/License-MIT-green.svg?style=flat)
   <br /><br />
 </div>
 
@@ -139,4 +140,5 @@ ThirdEye uses a uniquely tailored **"Intelligence Agency"** aesthetic designed t
 Issues and Pull Requests are welcome!
 
 ## 📜 License
-MIT License.
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
